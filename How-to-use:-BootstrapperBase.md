@@ -2,7 +2,9 @@
 
 ## Introduction
 
-The following describes what the purpose of the BootstrapperBase is, as well as how to implement it. As we all know, the bootstrapper is responsible for the initialization of an application. I've found myself writing and rewriting numerous bootstrappers, hence the reason for this implementation. It doesn't solve all the bootstrapping issues in XAML based applications, but it's getting close. 
+> _Please note that knowledge about Ninject or for that matter any DI, will be required._
+
+The following describes what the purpose of the `BootstrapperBase `is, as well as how to implement it. As we all know, the bootstrapper is responsible for the initialization of an application. I've found myself writing and rewriting numerous bootstrappers, hence the reason for this implementation. It doesn't solve all the bootstrapping issues in XAML based applications, but it's getting close. 
 
 First things first, let's look at the members of the BootstrapperBase:
 ```csharp
