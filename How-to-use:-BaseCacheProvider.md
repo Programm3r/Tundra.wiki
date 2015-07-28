@@ -65,14 +65,17 @@ The above method also takes in an enumeration of type `CacheLifetime`. This enum
         }
 ```
 
-Thus, when you define a cache value, you should also specify the lifetime duration. You'll be able to make use of the `ClearCache `method to eliminate cached data at various stages.
+Thus, when you define a cache value, you should also specify the lifetime duration. You'll be able to make use of the `ClearCacheData`method to eliminate cached data at various stages.
 
 ```csharp
 // Please note that the attribute CallerMemberName is being used for the key name
 // Thus the name of who ever calls this method, will be used as the key name when retrieving the cached data
 TResult GetCacheData<TResult>([CallerMemberName] string keyName = "");
 ```
-
+The ClearCacheData method allows us to remove cached data during the lifetime of our application. Thus, we can specify our own `Func<T, TResult>`.
+```csharp
+void ClearCacheData(Func<CacheTable, bool> lifetimeFilter)
+```
 ### Implementation:
 Ok, so let's have a look at the base implementation and what is the proper way to use this provider. You'll notice that the `PersonData `property makes use of the base methods to store and retrieve the value. This also allows a unique key to be used when making use of the cache provider.
 > I would suggest that you only make use of properties to get and set the values. Reason being, if you make use of methods, the `CallerMemberName `attribute will make use of the method name, and this might change from call to call, thus resulting in a null.
