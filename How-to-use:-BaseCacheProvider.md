@@ -4,7 +4,49 @@
 
 The following describes what the purpose of the `BaseCacheProvider` is, as well as how to implement it. First some background as to why I've implemented this base class. One of the things I find myself doing on a regular bases is caching data. This caching of the data might be persisted during the course of the application or maybe just for a short while, like when a transaction is taking place. Either way, I was looking for an easier way to cache the data as well as retrieve it.
 
-To start of, the `BaseCacheProvider` makes use of an interface called `IDataAccess`. This interface is also defined in Tundra. The interface exposes various members for interacting with a local db. In this case, I'm making use of [Lex.Db](https://github.com/demigor/lex.db), which is a lightweight, super-fast, in-process database engine, completely written in Any CPU C#.
+To start of, the `BaseCacheProvider` makes use of an interface called `IDataAccess`. This interface is also defined in Tundra. I've made use of Ninject to inject the IDataAccess implementation into `BaseCacheProvider`. The interface exposes various members for interacting with a local db. In this case, I'm making use of [Lex.Db](https://github.com/demigor/lex.db), which is a lightweight, super-fast, in-process database engine, completely written in Any CPU C#. 
+
+So the question might be, how did the `IDataAccess `get a value? We'll the following explains how the scaffolding was put in place before the actual cache provider was used. I've made use of an implementation based of the `BootstrapperBase `as well as the `DataAccessModule `to perform the injection (both these classes are defined in Tundra):
++ BootstrapperBase:
+ + A base implementation of a bootstrapper. More information can be found [here](https://github.com/Programm3r/Tundra/wiki/How-to-use:-BootstrapperBase).
++  DataAccessModule:
+ + An implementation of a `NinjectModule` which contains mappings between data access providers. This removes unnecessary scaffolding. It also contains a virtual method called `CreateDatabaseMappings`, which can be used to define your own table mappings. 
+```csharp
+    public class MyDataAccessModule : DataAccessModule
+    {
+        public MyDataAccessModule(string path)
+            : base(path)
+        {
+        }
+
+        public override void CreateDatabaseMappings()
+        {
+            // the actual registration on IDataAccess occurred in the base class
+            // thus, we can simple use the Get
+            var dbInstance = base.Kernel.Get<IDataAccess>();
+            // map which ever tables you require
+            dbInstance.Map<CacheTable, string>(x => x.Key);
+            dbInstance.Map<PersonModel, Guid>(x => x.Id);
+            // initialize the data access provider
+            dbInstance.Initialize();
+        }
+    }
+
+    public class Bootstrapper : BootstrapperBase
+    {
+        public Bootstrapper()
+        {
+            Initialize();
+        }
+
+        protected void Initialize()
+        {
+            // initialize the modules
+            this.Modules.Add(new MyDataAccessModule("testDatabase"));
+        }
+    }
+```
+
 
 The `BaseCacheProvider `exposes two methods that forms the core of the entire caching provider. The signatures are as follows:
 
