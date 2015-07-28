@@ -104,3 +104,20 @@ Ok, so let's have a look at the base implementation and what is the proper way t
         }
     }
 ```
+### Suggestion:
+I would suggest extracting an interface from the derived class. In this case, I will extract an interface from `MyCacheProvider`. This way I can inject my cache provider into any view model / class that requires it. The following example demonstrates this:
+
+Let's declare our interface:
+```csharp
+    public interface IMyCacheProvider
+    {
+        PersonModel PersonData { get; set; }
+    }
+```
+Now, let's implement the interface on our derived class:
+```csharp
+    public class MyCacheProvider : BaseCacheProvider, IMyCacheProvider
+    {
+    ....
+```
+Now we can use `BootstrapperBase` in conjunction with Ninject modules to add our injection binding. This will allow us to inject the interface were ever we need it.
