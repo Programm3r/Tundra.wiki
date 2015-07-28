@@ -119,5 +119,6 @@ Now, let's implement the interface on our derived class:
     public class MyCacheProvider : BaseCacheProvider, IMyCacheProvider
     {
     ....
+    }
 ```
 Now we can use `BootstrapperBase` in conjunction with Ninject modules to add our injection binding. This will allow us to inject the interface were ever we need it.
