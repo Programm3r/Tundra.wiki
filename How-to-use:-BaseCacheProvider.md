@@ -46,8 +46,7 @@ So the question might be, how did the `IDataAccess `get a value? We'll the follo
         }
     }
 ```
-
-
+### BaseCacheProvider Members:
 The `BaseCacheProvider `exposes two methods that forms the core of the entire caching provider. The signatures are as follows:
 
 ```csharp
@@ -76,6 +75,7 @@ Thus, when you define a cache value, you should also specify the lifetime durati
 TResult GetCacheData<TResult>([CallerMemberName] string keyName = "");
 ```
 
+### Implementation:
 Ok, so let's have a look at the base implementation and what is the proper way to use this provider. You'll notice that the `PersonData `property makes use of the base methods to store and retrieve the value. This also allows a unique key to be used when making use of the cache provider.
 > I would suggest that you only make use of properties to get and set the values. Reason being, if you make use of methods, the `CallerMemberName `attribute will make use of the method name, and this might change from call to call, thus resulting in a null.
 
