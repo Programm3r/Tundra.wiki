@@ -22,13 +22,11 @@ So the question might be, how did the `IDataAccess `get a value? We'll the follo
         public override void CreateDatabaseMappings()
         {
             // the actual registration on IDataAccess occurred in the base class
-            // thus, we can simple use the Get
-            var dbInstance = base.Kernel.Get<IDataAccess>();
             // map which ever tables you require
-            dbInstance.Map<CacheTable, string>(x => x.Key);
-            dbInstance.Map<PersonModel, Guid>(x => x.Id);
+            base.DataAccessProvider.Map<CacheTable, string>(x => x.Key);
+            base.DataAccessProvider.Map<PersonModel, Guid>(x => x.Id);
             // initialize the data access provider
-            dbInstance.Initialize();
+            base.DataAccessProvider.Initialize();
         }
     }
 
